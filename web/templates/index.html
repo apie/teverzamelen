@@ -65,7 +65,9 @@
             <tbody>
             {% for collection in collections|sort(attribute="name") %}
                 <tr>
-                    <td><a href="/collection/{{collection.id}}">{{ collection.name }} ({{ collection.items.count() }})</a></td>
+                    <td><a href="/collection/{{collection.id}}" title="Tussen haakjes hoeveel ongelezen / hoeveel in bezit / totaal in de lijst">
+                        {{ collection.name }} ({{ collection.items.filter_by(owned=True, read=False).count() }} / {{ collection.items.filter_by(owned=True).count() }} / {{ collection.items.count() }})
+                    </a></td>
                     <td>{{'Ja' if collection.public else 'Nee'}}</td>
                 </tr>
             {% endfor %}
